@@ -261,6 +261,19 @@ export default function App() {
   const settlements = calculateSettlements();
   const totalSpent = expenses.reduce((sum, e) => sum + e.amount, 0);
 
+  const copySettlements = async () => {
+    const text = settlements.length
+      ? settlements.map(s => `${getFriendName(s.from)} pays ${getFriendName(s.to)} $${s.amount.toFixed(2)}`).join('\n')
+      : 'Everyone is settled up!';
+    try {
+      await navigator.clipboard.writeText(text);
+      setErrorMsg('Settlement summary copied to clipboard.');
+      setTimeout(() => setErrorMsg(''), 2500);
+    } catch {
+      setErrorMsg('Could not copy the settlement summary.');
+    }
+  };
+
   return (
     <div className="es-container">
       <header className="es-header">
@@ -360,7 +373,7 @@ export default function App() {
 
           {/* How to Settle Debts */}
           <div className="es-card es-settlement-card">
-            <h3>Suggested Settlement Payments</h3>
+            <div className="es-card-heading-row"><h3>Suggested Settlement Payments</h3><button className="es-btn-link" onClick={copySettlements}>📋 Copy Summary</button></div>
             {settlements.length === 0 ? (
               <div className="es-empty-state">
                 <span>🎉</span>

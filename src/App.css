@@ -485,3 +485,5 @@ body {
   display: block;
   margin-bottom: 0.5rem;
 }
+
+.es-card-heading-row { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
